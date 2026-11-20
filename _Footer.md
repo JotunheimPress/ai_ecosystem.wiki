@@ -1,1 +1,1 @@
-AI Ecosystem 1.1.0 · built from [`docs/wiki/`](https://github.com/JotunheimPress/ai_ecosystem/tree/master/docs/wiki) at [`94b7fc0`](https://github.com/JotunheimPress/ai_ecosystem/commit/94b7fc0). Edit it there, in a PR: changes made here are overwritten by the next publish.
+AI Ecosystem 1.2.0 · built from [`docs/wiki/`](https://github.com/JotunheimPress/ai_ecosystem/tree/master/docs/wiki) at [`091ca8c`](https://github.com/JotunheimPress/ai_ecosystem/commit/091ca8c). Edit it there, in a PR: changes made here are overwritten by the next publish.
