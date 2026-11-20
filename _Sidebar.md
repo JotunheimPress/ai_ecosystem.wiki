@@ -1,0 +1,24 @@
+**[AI Ecosystem wiki](Home)**
+
+
+**User guide**
+
+- [Getting started](Getting-started)
+- [Running the stack](Running-the-stack)
+- [The dashboard](The-dashboard)
+- [Models](Models)
+- [Frontends](Frontends)
+- [Text on another machine](Text-on-another-machine)
+- [Troubleshooting](Troubleshooting)
+
+**Developer guide**
+
+- [Architecture](Architecture)
+- [The `stack` script](The-stack-script)
+- [Backends](Backends)
+- [Dashboard internals](Dashboard-internals)
+- [Contributing](Contributing)
+
+---
+
+[Changelog](https://github.com/JotunheimPress/ai_ecosystem/blob/master/CHANGELOG.md) · [Repo](https://github.com/JotunheimPress/ai_ecosystem)
