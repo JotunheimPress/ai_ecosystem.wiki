@@ -18,6 +18,7 @@
 - [Backends](Backends)
 - [Dashboard internals](Dashboard-internals)
 - [Contributing](Contributing)
+- [Playwright testing](Playwright-testing)
 
 ---
 

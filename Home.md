@@ -31,6 +31,7 @@ the code.
 | [Backends](Backends) | The KoboldCPP, ComfyUI and Fortuna recipes and their quirks |
 | [Dashboard internals](Dashboard-internals) | stack-ui: pytincture/wapyt, BFFs, the action allowlist, the systemctl shim, themes |
 | [Contributing](Contributing) | Branches and PRs, tests, the smoke test, rebuilding |
+| [Playwright testing](Playwright-testing) | Browser smoke tests for the pytincture apps: running them, writing one, gotchas |
 
 ## Where else to look
 
