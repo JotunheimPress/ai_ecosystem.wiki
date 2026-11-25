@@ -16,6 +16,7 @@
 - [Architecture](Architecture)
 - [The `stack` script](The-stack-script)
 - [Backends](Backends)
+- [Decision models](Decision-models)
 - [Dashboard internals](Dashboard-internals)
 - [Contributing](Contributing)
 - [Playwright testing](Playwright-testing)

@@ -35,7 +35,8 @@ builds the image if needed, runs the container detached on `ai-net` with
   and `--check` maintain and read the integrity stamps.
 - Runs with llama-server's context checkpoints and prompt cache off: they cost ~250 ms of CPU per
   question and are never used.
-- Notes: [`fortuna/CLAUDE.md`](https://github.com/JotunheimPress/ai_ecosystem/blob/master/fortuna/CLAUDE.md).
+- Notes: [`fortuna/CLAUDE.md`](https://github.com/JotunheimPress/ai_ecosystem/blob/master/fortuna/CLAUDE.md). How the apps use it: [Decision models](Decision-models);
+  results per app: [`fortuna/USE_CASES.md`](https://github.com/JotunheimPress/ai_ecosystem/blob/master/fortuna/USE_CASES.md).
 
 ## The router: [`router/`](https://github.com/JotunheimPress/ai_ecosystem/tree/master/router/)
 
