@@ -23,7 +23,7 @@ a terminal:
 stack frontend available          # what's listed, and whether each is installed
 stack frontend add <name>         # clone its latest release next to ai-stack, check it, build it
 stack frontend update <name>      # its newest release (or git pull on a branch), rebuilt
-stack frontend remove <name>      # stop it and delete its image and folder
+stack frontend remove <name>      # remove it completely: container, image, folder and its data
 stack frontend check              # is a newer release out for any installed frontend?
 stack frontend add <git URL>      # any other frontend: see "Any other frontend" below
 ```
@@ -36,8 +36,8 @@ stack frontend add <git URL>      # any other frontend: see "Any other frontend"
   you work in on a branch past that tag is up to date. The dashboard runs the same check
   (cached for 6 hours, again after an install, update or remove) and shows "vX.Y.Z available"
   on the frontend's card and a count beside *Installed apps*. `STACK_UPDATE_CHECK=off` turns it
-  off. A private GitHub repo is checked with `GITHUB_TOKEN` (below); without one the dashboard
-  can't check it, since it has no git login of its own.
+  off. A private repo is checked with its saved token (below); without one the dashboard can't
+  check it, since it has no git login of its own.
 - `remove` won't delete a folder holding anything git doesn't: saved data, local changes or
   unpushed commits. It lists them; move what you want to keep and delete the folder yourself.
 
@@ -63,11 +63,28 @@ stack frontend add git@github.com:someone/my-app.git
 - Cloning it into the ecosystem root yourself, next to `ai-stack/`, still works too; it builds
   its image on its first `stack <repo>`.
 
-**Private GitHub repos:** your own git login (gh, a credential manager, ssh) works from a
-terminal. Otherwise, and always in the dashboard, put a `GITHUB_TOKEN=…` line with read access
-to the repo in `stack-ui/tokens.env` (keep it `chmod 600`; rebuild the dashboard for it to see
-it). git is offered it for github.com only, after your own login, and it is never written into
-the clone.
+**Private repos:** your own git login (gh, a credential manager, ssh) works from a terminal.
+Otherwise, and always in the dashboard, the stack uses a read-only token you give it:
+
+- **When an install can't clone**, the dashboard shows a token box under *From a git URL*
+  naming where the token is for (`github.com/OWNER`). Paste one and choose **Save and retry**.
+  In a terminal, `stack frontend add` asks the same question.
+- **Or save one first:** the dashboard's **Credentials** screen (*Add a token*), or
+  `stack credential add https://github.com/OWNER/REPO` (it asks for the token without showing
+  it). The screen, or `stack credential list`, shows what's saved with the tokens hidden, when
+  each was last used and which frontends it covers; **Test** checks one still works (GitHub
+  also says when it expires). **Remove**, or `stack credential remove github.com/OWNER`,
+  forgets one.
+- A frontend whose repo can't be reached for its update check shows **No access?** on its card,
+  which opens Credentials with its URL filled in.
+- On GitHub, make a **fine-grained token**: resource owner *OWNER*, only the repos it needs,
+  *Contents: Read-only*. A token is saved per owner, so repos from two owners each get their
+  own. GitLab (`read_repository` scope) and other hosts work the same way.
+- Tokens are kept in `stack-ui/credentials.json` (private to your user, never committed) and
+  used at once, with no restart. git asks your own login first, and a token is never written
+  into a clone.
+- An older `GITHUB_TOKEN=…` line in `stack-ui/tokens.env` still works for github.com when
+  nothing saved matches.
 
 ## `frontend.json`
 

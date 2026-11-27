@@ -26,7 +26,7 @@ LAN.
 | Overview | The router (where each capability is served, route text to Halo), one card per capability (text, image and sound, decision) with what it has loaded, and the GPU's memory and load |
 | Language models | KoboldCPP's GGUFs: pick one, set GPU layers and the context window, delete; **Find on HuggingFace**; the **Fortuna** tab |
 | Image and audio | ComfyUI's checkpoints, LoRAs, VAEs, diffusion models and text encoders; find more on Civitai or HuggingFace |
-| VRAM planner | Live GPU memory, **Release ComfyUI VRAM**, and how many layers of a GGUF fit next to a checkpoint and Fortuna |
+| VRAM planner | Live GPU memory, **Release ComfyUI VRAM**, **Release text model VRAM** / **Restore text model**, and how many layers of a GGUF fit next to a checkpoint and Fortuna |
 | Logs | Follow any app's logs live |
 | Custom nodes | ComfyUI node pins versus what is checked out; re-pin |
 | Doctor | `stack doctor`'s report |
@@ -43,6 +43,15 @@ stack machine's address or local name (`http://192.168.1.x:7863`, `http://halo:7
 another website, is refused. Every one of these asks first, and its output streams in the console, like any other
 action. See [Frontends](Frontends).
 
+**Credentials** (in the Frontends workspace): the read-only tokens the stack uses for private
+repos, one card per host or owner (`github.com/OWNER`). The token itself is never shown: you see
+its last four characters, when it was added and last used, and which installed frontends it
+covers. **Test** tries it on those frontends (and, on GitHub, says whether GitHub still accepts
+it and when it expires); **Remove** forgets it. **Add a token** saves one for a repo's owner.
+Adding and removing work only from your local network, like installing from a URL. A frontend
+card whose repo can't be reached shows **No access?**, which opens this screen with its URL
+filled in.
+
 The URL keeps your place (`#/llms`, `#/vram` …), so a reload or a bookmark returns to the same
 screen.
 
@@ -53,8 +62,8 @@ screen.
 - **Downloads** run one at a time in a strip at the top; cancelling keeps the partial file, and
   starting again resumes it.
 - **Update badge:** when a newer release is out, an **Update** button appears in the toolbar and
-  opens About. The check asks GitHub at most every 6 hours. A private fork needs a `GITHUB_TOKEN` with read
-  access in `stack-ui/tokens.env`; without one, About says so, and `stack version --check` in a
+  opens About. The check asks GitHub at most every 6 hours. A private fork needs a saved token with read
+  access (`stack credential add https://github.com/OWNER/REPO`); without one, About says so, and `stack version --check` in a
   terminal does the same check with your own git login.
   `STACK_UPDATE_CHECK=off` turns it off.
 - **Doctor from the dashboard:** two checks always fail from inside its container (the NVIDIA
