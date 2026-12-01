@@ -28,7 +28,7 @@ the code.
 |---|---|
 | [Architecture](Architecture) | Containers, the `ai-net` network, the router, host profiles, state on disk |
 | [The `stack` script](The-stack-script) | The registry, `status --json`, install and doctor, the boot unit |
-| [Backends](Backends) | The KoboldCPP, ComfyUI and Fortuna recipes and their quirks |
+| [Backends](Backends) | The KoboldCPP, ComfyUI, Fortuna and Postgres recipes and their quirks |
 | [Decision models](Decision-models) | An ongoing POC: moving apps' decisions from the LLM to Fortuna, how Whimsy, Cantinero and World Builder changed, and the pattern to follow |
 | [Dashboard internals](Dashboard-internals) | stack-ui: pytincture/wapyt, BFFs, the action allowlist, the systemctl shim, themes |
 | [Contributing](Contributing) | Branches and PRs, tests, the smoke test, rebuilding |
