@@ -38,7 +38,7 @@ builds the image if needed, runs the container detached on `ai-net` with
 - Notes: [`fortuna/CLAUDE.md`](https://github.com/JotunheimPress/ai_ecosystem/blob/master/fortuna/CLAUDE.md). How the apps use it: [Decision models](Decision-models);
   results per app: [`fortuna/USE_CASES.md`](https://github.com/JotunheimPress/ai_ecosystem/blob/master/fortuna/USE_CASES.md).
 
-## Postgres (shared database, optional): [`postgres/`](https://github.com/JotunheimPress/ai_ecosystem/tree/master/postgres/)
+## Mimir: Postgres (shared database, optional): [`postgres/`](https://github.com/JotunheimPress/ai_ecosystem/tree/master/postgres/)
 
 - PostgreSQL 18 + pgvector, pinned by digest, as `postgres:5432` on `ai-net` only: no host port and
   no router. Nothing exists until it is set up:
@@ -72,7 +72,23 @@ builds the image if needed, runs the container detached on `ai-net` with
 - It never starts an empty database where there was data, and the image is never upgraded by itself.
 - Notes: [`postgres/CLAUDE.md`](https://github.com/JotunheimPress/ai_ecosystem/blob/master/postgres/CLAUDE.md).
 
-## The router: [`router/`](https://github.com/JotunheimPress/ai_ecosystem/tree/master/router/)
+## Oracle (the text service): [`oracle/`](https://github.com/JotunheimPress/ai_ecosystem/tree/master/oracle/)
+
+The stack's own text API, in front of KoboldCPP: OpenAI-shaped, with KoboldCPP's samplers as named
+extensions, `capabilities` saying what the engine can do, and every other path passed through to
+KoboldCPP unchanged. One standard-library Python file on a stock Python image pinned by digest,
+mounted read-only; no image of our own and no host port. `stack install oracle` (also in `all`
+and `backends`) writes `$ECO/oracle/oracle.env`; `stack up` starts it right after the router and
+then sends text through it. Its engine follows `stack route`.
+
+- Measured: +1.4 ms to the first streamed token (358.7 against 357.3 ms, median of 20).
+- While it is down, text is down: `stack up` starts it again without reloading the model, and a
+  crash restarts it in about 7 s.
+- The API and how an app moves onto it: [Oracle's text API](Oracle-s-text-API). Notes:
+  [`oracle/CLAUDE.md`](https://github.com/JotunheimPress/ai_ecosystem/blob/master/oracle/CLAUDE.md). The plan, with OpenRouter as its next engine:
+  [`TEXT_SERVICE_PLAN.md`](https://github.com/JotunheimPress/ai_ecosystem/blob/master/TEXT_SERVICE_PLAN.md).
+
+## Hermes, the router: [`router/`](https://github.com/JotunheimPress/ai_ecosystem/tree/master/router/)
 
 Stock nginx with a template. Upstreams are variables resolved per request, so a backend that is
 down gives a fast 502 instead of keeping nginx from starting. The container is labelled with a

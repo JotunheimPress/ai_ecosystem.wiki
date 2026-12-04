@@ -16,6 +16,8 @@
 - [Architecture](Architecture)
 - [The `stack` script](The-stack-script)
 - [Backends](Backends)
+- [Frontend template](Frontend-template)
+- [Oracle's text API](Oracle-s-text-API)
 - [Decision models](Decision-models)
 - [Dashboard internals](Dashboard-internals)
 - [Contributing](Contributing)
