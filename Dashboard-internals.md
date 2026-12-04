@@ -1,6 +1,6 @@
 [Wiki home](Home) · Developer guide
 
-`stack-ui/` is **AI Ecosystem**. The page is Python running in the browser (Pyodide), built from
+`stack-ui/` is **Pantheon AI Ecosystem**. The page is Python running in the browser (Pyodide), built from
 **wapyt** widgets and served by **pytincture**. Full notes:
 [`stack-ui/CLAUDE.md`](https://github.com/JotunheimPress/ai_ecosystem/blob/master/stack-ui/CLAUDE.md); read them before changing it.
 

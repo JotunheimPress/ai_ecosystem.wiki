@@ -1,8 +1,8 @@
-# AI Ecosystem wiki
+# Pantheon AI Ecosystem wiki
 
-**AI Ecosystem** runs a local, self-hosted AI stack on one machine: shared GPU **backends**
+**Pantheon AI Ecosystem** runs a local, self-hosted AI stack on one machine: shared GPU **backends**
 (text, image and sound, decisions) behind one **router**, the **frontends** that use them, and a
-dashboard for all of it. One command, `stack`, drives everything. AI Ecosystem is the brand; the
+dashboard for all of it. One command, `stack`, drives everything. Pantheon AI Ecosystem is the brand; the
 repo is `ai-stack` and the command is `stack`. Releases: [`VERSION`](https://github.com/JotunheimPress/ai_ecosystem/blob/master/VERSION),
 [changelog](https://github.com/JotunheimPress/ai_ecosystem/blob/master/CHANGELOG.md), `stack version`.
 
@@ -16,7 +16,7 @@ the code.
 |---|---|
 | [Getting started](Getting-started) | Requirements, install, the first start, where models go |
 | [Running the stack](Running-the-stack) | Start and stop, start at boot, status, gaming, logs |
-| [The dashboard](The-dashboard) | AI Ecosystem: workspaces, screens, actions, themes, LAN access |
+| [The dashboard](The-dashboard) | Pantheon AI Ecosystem: workspaces, screens, actions, themes, LAN access |
 | [Models](Models) | Text (KoboldCPP), image and sound (ComfyUI), decisions (Fortuna); downloads, verification, the VRAM planner |
 | [Frontends](Frontends) | The apps that use the backends: installing, starting, ports, HTTPS |
 | [Text on another machine](Text-on-another-machine) | Routing text to the Halo box with `stack route` |

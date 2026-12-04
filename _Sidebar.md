@@ -1,4 +1,4 @@
-**[AI Ecosystem wiki](Home)**
+**[Pantheon AI Ecosystem wiki](Home)**
 
 
 **User guide**
