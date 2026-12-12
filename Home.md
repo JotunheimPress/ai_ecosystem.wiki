@@ -29,6 +29,7 @@ the code.
 | [Architecture](Architecture) | Containers, the `ai-net` network, the router, host profiles, state on disk |
 | [The `stack` script](The-stack-script) | The registry, `status --json`, install and doctor, the boot unit |
 | [Backends](Backends) | The KoboldCPP, ComfyUI, Fortuna and Postgres recipes and their quirks |
+| [Adding your own frontend](Adding-your-own-frontend) | The standard a frontend meets to be added, updated and removed: its manifest and start script, whose folders are whose, migrations, the shared database, releases |
 | [Frontend template](Frontend-template) | Starting a new frontend from `templates/frontend/`, and the contract every frontend keeps |
 | [Oracle's text API](Oracle-s-text-API) | The stack's own text service: its API, what the engine can do, and moving an app off KoboldCPP's API |
 | [Decision models](Decision-models) | An ongoing POC: moving apps' decisions from the LLM to Fortuna, how Whimsy, Cantinero and World Builder changed, and the pattern to follow |
