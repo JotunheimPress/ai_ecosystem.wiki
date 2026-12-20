@@ -1,1 +1,1 @@
-Pantheon AI Ecosystem 1.8.0 · built from [`docs/wiki/`](https://github.com/JotunheimPress/ai_ecosystem/tree/master/docs/wiki) at [`ae1a518`](https://github.com/JotunheimPress/ai_ecosystem/commit/ae1a518). Edit it there, in a PR: changes made here are overwritten by the next publish.
+Pantheon AI Ecosystem 1.8.1 · built from [`docs/wiki/`](https://github.com/JotunheimPress/ai_ecosystem/tree/master/docs/wiki) at [`5985c8a`](https://github.com/JotunheimPress/ai_ecosystem/commit/5985c8a). Edit it there, in a PR: changes made here are overwritten by the next publish.
